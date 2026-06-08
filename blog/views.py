@@ -1,5 +1,8 @@
 from django.views.generic import ListView
 from django.views.generic.detail import DetailView
+from django.views.generic.edit import CreateView, UpdateView, DeleteView
+
+from django.urls import reverse_lazy
 from .models import Post
 
 # Create your views here.
@@ -12,31 +15,18 @@ class BlogDetailView(DetailView):
      template_name = "post_detail.html"
      model = Post
 
+class BlogCreateView(CreateView):
+     model = Post
+     template_name = "post_new.html"
+     fields = ["title", "author", "body"]
 
+class BlogUpdateView(UpdateView):
+     model = Post
+     template_name = "post_edit.html"
+     fields = ["title", "body"]
 
+class BlogDeleteView(DeleteView):
+     model = Post
+     template_name = "post_delete.html"
+     success_url = reverse_lazy("home")
 
-# def add_post(request):
-#      if request.method == "POST":
-#           title = request.POST.get("title")
-#           name = request.POST.get("name")
-#           body = request.POST.get("body")
-          
-#           author = Author.objects.get(name = name)
-#           if author is not None:
-#                post = Post(title = title, body = body, author = author  )
-#                post.save()
-#                return HttpResponseRedirect(reverse("home"))
-#           else:
-#                return HttpResponse("Author doesn't exit")
-#      else:
-#           return render(request, 'add.html')
-
-# def add_author(request):
-#      if request.method == "POST":
-#           name = request.POST.get("name")
-
-#           author = Author(name = name)
-#           author.save()
-#           return HttpResponseRedirect(reverse("home"))
-#      else:
-#           return render(request, 'add_author.html')
